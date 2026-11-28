@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pots In Pieces · options map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column; the comparison table and flow diagrams break out wider and scroll on phones.
+   Visual world: parts-catalogue sheet — ink on paper, one workshop-orange accent, mono labels like part numbers. */
+:root{
+  --bg:#F6F5F2; --paper:#FFFFFF; --ink:#1B1E22; --ink-2:#555B63; --line:#DCDAD4;
+  --accent:#B0611A; --accent-soft:#F3E6DA; --good:#2F7A4B; --good-soft:#E3F1E8;
+  --warn:#9A6A00; --warn-soft:#F7EFD9; --bad:#A33A2B; --bad-soft:#F6E2DE; --chip:#EEECE7;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15171A; --paper:#1D2024; --ink:#ECEAE5; --ink-2:#A3A8AF; --line:#343840;
+  --accent:#E08A45; --accent-soft:#3A2A1C; --good:#6CC08B; --good-soft:#1E3326;
+  --warn:#E0B24A; --warn-soft:#3A3120; --bad:#E57F6E; --bad-soft:#3C231F; --chip:#2A2E33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15171A; --paper:#1D2024; --ink:#ECEAE5; --ink-2:#A3A8AF; --line:#343840;
+  --accent:#E08A45; --accent-soft:#3A2A1C; --good:#6CC08B; --good-soft:#1E3326;
+  --warn:#E0B24A; --warn-soft:#3A3120; --bad:#E57F6E; --bad-soft:#3C231F; --chip:#2A2E33; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px;padding-block:40px 80px}
+.col{max-width:none}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.01em;margin-bottom:10px}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 12px}
+.lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:18px;color:var(--ink-2);max-width:78ch}
+section{margin-top:56px;display:grid;gap:14px}
+.mono{font-family:var(--mono);font-size:13px}
+.muted{color:var(--ink-2)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* layers */
+.layers{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;align-items:start}
+.layer .k{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);padding-top:2px}
+.layer p{margin:0}
+.layer .eg{margin-top:6px;font-size:14px;color:var(--ink-2)}
+@media (max-width:620px){.layer{grid-template-columns:1fr;gap:4px}}
+
+/* flows */
+.setup{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:18px;display:grid;gap:12px}
+.setup-hd{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;justify-content:space-between}
+.setup-hd h3{font-size:19px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;white-space:nowrap}
+.t-now{background:var(--good-soft);color:var(--good)}
+.t-later{background:var(--accent-soft);color:var(--accent)}
+.t-alt{background:var(--chip);color:var(--ink-2)}
+.t-no{background:var(--bad-soft);color:var(--bad)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.node{background:var(--chip);border-radius:3px;padding:6px 10px;font-size:14px;line-height:1.3}
+.node b{font-weight:600}
+.node.db{background:var(--accent-soft);color:var(--ink);border:1px dashed var(--accent)}
+.arr{color:var(--ink-2);font-family:var(--mono);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;font-size:14.5px}
+.facts div{min-width:0}
+.facts .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:block;margin-bottom:2px}
+
+/* big table */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{vertical-align:bottom;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--bg);position:sticky;top:0}
+/* .nm was only ever styled inside thead th; the newer tables use it in td too,
+   where it was inheriting the cell's font and running on inline */
+td .nm{display:block;font-family:var(--body);font-size:12px;line-height:1.35;
+  color:var(--ink-2);font-weight:400;letter-spacing:0;text-transform:none;margin-top:3px}
+td.num .nm{font-family:var(--mono);font-size:11px}
+tbody th .nm{display:block;font-family:var(--body);font-size:12px;line-height:1.35;
+  color:var(--ink-2);font-weight:400;letter-spacing:0;text-transform:none;margin-top:3px}
+thead th .nm{display:block;font-family:var(--display);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;margin-top:2px}
+/* the global tbody th is 170px wide, which is right for a row label but far
+   too wide for a single letter — scope a narrow one to the glance table */
+#glance tbody th{width:38px;min-width:38px;text-align:center;padding:10px 6px;
+  font-size:15px;vertical-align:middle}
+#glance thead th:first-child{width:38px;min-width:38px;padding:10px 6px}
+tbody th{font-weight:600;width:170px;background:var(--bg)}
+td/* was a "recommended" highlight on the A and C cells; neutralised so the
+   table states facts and leaves the choice to the client */
+  .rec{background:transparent}
+.y{color:var(--good);font-weight:600}.n{color:var(--bad);font-weight:600}.m{color:var(--warn);font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+
+/* steps */
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.step .no{font-family:var(--mono);font-size:22px;color:var(--accent);line-height:1}
+.step h3{margin-bottom:4px}
+.step p{margin:0;font-size:15px}
+.step ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.step.here{border-color:var(--accent)}
+
+.note{background:var(--warn-soft);border-radius:4px;padding:12px 14px;font-size:15px}
+.rule{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 14px;font-size:15.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;min-width:0}
+.card h3{margin-bottom:6px}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.qs{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{margin-top:56px;font-size:13px;color:var(--ink-2)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#glance td .tag{display:inline-block;margin-bottom:6px;font-size:11.5px}
+table.tight{min-width:0!important;font-size:13.5px}table.tight th,table.tight td{padding:7px 9px}table.tight tbody th{width:150px}
+#glance th,#glance td{padding:9px 9px}#glance td.num{white-space:normal}#glance td.num .nm{white-space:normal}
+#glance thead th .nm{font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:grid;gap:12px">
+    <span class="lbl">Pots In Pieces · how the shop can be built</span>
+    <h1>Every way to sell one-of-a-kind jewellery online from the UK, on one page</h1>
+    <p class="lead">Five ways to build it, how the money travels in each, what each costs per year, and a calculator. Prices read 28 Nov 2026, pounds per year unless stated.</p>
+  </header>
+  <div class="card" style="border-left:3px solid var(--bad);background:#FBF4F2;margin:18px 0 6px">
+    <p class="col" style="margin:0;color:var(--bad)"><b>This page is research and suggestions drawn from it. It is not a quote and not advice from the companies themselves. Most fees were read from comparison sites that quote the providers; open each provider&rsquo;s own price page before anything is agreed.</b></p>
+  </div>
+
+  <section>
+    <span class="lbl">Start here</span>
+    <h2>The one thing that makes this shop different</h2>
+    <div class="rule">Every piece exists once. So the question for each option is not only &ldquo;what does it cost&rdquo; but <b>&ldquo;what happens to a piece the moment it is sold&rdquo;</b> &mdash; online, and at the weekend market stall.</div>
+  </section>
+
+  <section>
+    <span class="lbl">At a glance</span>
+    <h2>The five options, one per row</h2>
+    <div class="scroll">
+      <table id="glance" style="min-width:0;table-layout:fixed;font-size:13.5px"><colgroup><col style="width:34px"><col style="width:15%"><col style="width:11%"><col style="width:13%"><col style="width:15%"><col style="width:10%"><col style="width:13%"><col><col><col></colgroup>
+<thead><tr><th style="width:30px"></th><th>What it is</th><th>Web address<br>and hosting</th><th>Design freedom<span class="nm">can it look like her own brand?</span></th><th>Adding a piece, changing<br>a price or description<span class="nm">how easy for the maker, on her own</span></th><th>Updates<br>and upkeep</th><th>Payment company<span class="nm">who takes the card payment</span></th><th>Cost per year, £<span class="nm">no<br>sales</span></th><th>Cost per year, £<span class="nm">sales<br><b>£250 a month</b></span></th><th>Cost per year, £<span class="nm">sales<br><b>£750 a month</b></span></th></tr></thead><tbody>
+<tr><th><span class="n">A</span></th><td><b>A stall in an online market</b><span class="nm">Etsy or Folksy. A shop page inside a big marketplace, beside other sellers. The marketplace brings the shoppers and takes a cut.</span></td><td><span class="tag t-no">None</span><br><b>Not her own</b><span class="nm">the address is etsy.com/… or folksy.com/… Nothing to host.</span></td><td><span class="tag t-no">None</span><br><b>The marketplace&rsquo;s look</b><span class="nm">her photos, a banner and her text inside a page that looks like every other seller&rsquo;s.</span></td><td><span class="tag t-now">Easy</span><br><b>The client does it herself</b><span class="nm">photo, description and price in the marketplace&rsquo;s phone app.</span></td><td><b>None</b></td><td><b>The marketplace</b><span class="nm">its own checkout: card, PayPal, Apple/Google Pay. No choice of provider.</span></td><td class="num">≈ 10–75</td><td class="num">≈ 360–460</td><td class="num">≈ 930–1,350</td></tr>
+<tr><th><span class="n">B</span></th><td><b>Her own shop, owned</b><span class="nm">WooCommerce on WordPress. A real shop with basket and checkout. The files and data belong to her.</span></td><td><span class="tag t-now">Own</span><br><b>Her own address</b><span class="nm">e.g. potsinpieces.co.uk. Hosting is bought separately, in her name.</span></td><td><span class="tag t-now">Full</span><br><b>Any design</b><span class="nm">her pattern, her lettering, any layout. The design draft can be built as it is.</span></td><td><span class="tag" style="background:var(--warn-soft);color:var(--warn)">Easy / Medium</span><br><b>The client does it herself, with a short guide</b><span class="nm">Products &rarr; Add new: photo, description, price, Publish. The screen shows more boxes than the client needs, so a one-page guide tells her which four to use.</span></td><td><b>Small, but someone must do it *</b></td><td><b>Her choice &mdash; suggested: Stripe</b><span class="nm">card, Apple Pay and Google Pay in one (1.5% + 20p per UK sale). WooPayments is the same service with a 5p higher fee. PayPal can be added as a second button.</span></td><td class="num">≈ 130</td><td class="num y"><b>≈ 200</b><span class="nm">lowest, own address</span></td><td class="num y"><b>≈ 340</b><span class="nm">lowest, own address</span></td></tr>
+<tr><th><span class="n">C</span></th><td><b>Her own shop, rented</b><span class="nm">Shopify. Site, hosting and checkout in one monthly fee.</span></td><td><span class="tag t-now">Own</span><br><b>Her own address</b><span class="nm">hosting is included in the plan.</span></td><td><span class="tag t-now">Good</span><br><b>Themes, adjustable</b><span class="nm">her colours, pattern and lettering fit into a theme; an unusual layout needs a paid theme or theme coding.</span></td><td><span class="tag t-now">Easy</span><br><b>The client does it herself</b><span class="nm">in Shopify&rsquo;s phone app.</span></td><td><b>None</b><span class="nm">Shopify does it.</span></td><td><b>Shopify Payments</b><span class="nm">built in. Another provider costs an extra 2%.</span></td><td class="num">≈ 240</td><td class="num">≈ 330</td><td class="num">≈ 510</td></tr>
+<tr><th><span class="n">D</span></th><td><b>Her own shop, rented, from the card-reader company</b><span class="nm">Square Online. Simple design. Shares one stock list with a Square card reader at the stall.</span></td><td><span class="tag t-now">Own</span><br><b>Her own address</b><span class="nm">on the paid plan; hosting included.</span></td><td><span class="tag t-later">Limited</span><br><b>Fixed building blocks</b><span class="nm">her colours and photos in set sections; own fonts on the paid plan. Not her own layout.</span></td><td><span class="tag t-now">Easy</span><br><b>The client does it herself</b><span class="nm">in Square&rsquo;s phone app, the same one that runs the card reader.</span></td><td><b>None</b><span class="nm">Square does it.</span></td><td><b>Square</b><span class="nm">built in: Square is both the shop builder and the payment company. No choice of provider.</span></td><td class="num">≈ 240<span class="nm">free plan: 0</span></td><td class="num">≈ 312<span class="nm">free plan: 72</span></td><td class="num">≈ 456<span class="nm">free plan: 216</span></td></tr>
+<tr><th><span class="n">E</span></th><td><b>Her own shop, rented, drag-and-drop</b><span class="nm">Wix. The most used shop system in the UK. Site, hosting and checkout in one fee.</span></td><td><span class="tag t-now">Own</span><br><b>Her own address</b><span class="nm">on a paid plan; hosting included.</span></td><td><span class="tag t-now">Good</span><br><b>Free layout</b><span class="nm">pieces of the page can be dragged anywhere; her pattern and lettering can be placed. To check how closely the design draft can be matched.</span></td><td><span class="tag t-now">Easy</span><br><b>The client does it herself</b><span class="nm">in Wix&rsquo;s phone app. To check in a trial.</span></td><td><b>None</b><span class="nm">Wix does it.</span></td><td><b>Wix Payments</b><span class="nm">built in (2.1% + 20p per UK sale); other providers can be connected.</span></td><td class="num">≈ 200</td><td class="num">≈ 290</td><td class="num">≈ 465</td></tr>
+</tbody></table>
+    </div>
+    <p class="col muted" style="font-size:14px"><b>* Updates for the owned shop (B).</b> Updates show up in the admin and are one click, or can be set to install themselves; WordPress sends an email when it has updated. The careful routine is backup, update, one test purchase: about 30&ndash;60 minutes a month, done by the owner or by the builder on a care plan.</p>
+    <p class="col muted" style="font-size:14px"><b>Easy / Medium</b> = how much effort the shop takes to run day to day (my judgement, not yet tried with the maker). Sales columns assume a £25 average order &mdash; see <a href="#notes">notes</a>.</p>
+  </section>
+
+  <section>
+    <span class="lbl">What similar makers do</span>
+    <h2>What sellers in the UK actually use</h2>
+    <h3>What UK online shops are built on</h3>
+    <p class="col">All UK online shops of every size and trade, counted by a website scanner (BuiltWith, 2026, as reported by resourcera.com). It says what is normal in the UK, not what jewellery makers choose.</p>
+    <div class="scroll" style="max-width:520px"><table class="tight"><thead><tr><th>Shop system</th><th>Share of UK online shops</th></tr></thead><tbody>
+    <tr><th>Wix Stores</th><td class="num">24.2%</td></tr>
+    <tr><th>Shopify</th><td class="num">23.6%</td></tr>
+    <tr><th>WooCommerce</th><td class="num">17.1%</td></tr>
+    <tr><th>Squarespace</th><td class="num">14.6%</td></tr>
+    </tbody></table></div>
+    <p class="col muted" style="font-size:13.5px">WooCommerce is the third most used shop system in the UK, so it is an ordinary choice there. The rented builders (Wix, Shopify, Squarespace) together hold about 62%.</p>
+    <div class="grid2">
+      <div class="card"><h3>Small jewellery makers</h3><ul><li>Ten UK makers were looked up. Most sell through a marketplace, mostly Folksy, because that is also where the shoppers are. Several keep it <b>beside</b> an own site.</li><li>The marketplace costs them about 9&ndash;10% of each sale (Folksy) or 11&ndash;15% (Etsy), against about 2&ndash;3% in an own shop.</li><li>The clearest match, a maker with a weekend market stall, runs her own rented shop.</li></ul></div>
+      <div class="card"><h3>Not checked yet</h3><ul><li>Which shop system and checkout the makers with own sites use. It cannot be seen from a search; each site has to be opened.</li><li>So no maker of this size was confirmed on WooCommerce, Wix or Square Online. That is a gap in the research, not a finding.</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="lbl">Follow the money</span>
+    <h2>How each setup works, from customer to bank</h2>
+    <p class="col muted">Dashed box = where price and stock are kept.</p>
+
+    <div class="setup"><div class="setup-hd"><h3>A · A stall in an online market</h3><span class="tag t-now">Possible in a day</span></div>
+      <div class="flow"><span class="node">Customer</span><span class="arr">→</span><span class="node"><b>Etsy / Folksy shop page</b></span><span class="arr">↔</span><span class="node db">Marketplace listing</span><span class="arr">·</span><span class="node">Marketplace checkout</span><span class="arr">→</span><span class="node">Maker&rsquo;s bank</span></div>
+      <div class="facts"><div><span class="k">Price, stock, photos</span>Edited in the marketplace app.</div><div><span class="k">Fees</span>Etsy: about 11&ndash;15% of each sale all in. Folksy: about 9&ndash;10%.</div><div><span class="k">Limits</span>Not her own address or look; competitors shown beside her pieces.</div><div><span class="k">Per year</span>≈ 10&ndash;75 + fees per sale</div></div></div>
+
+    <div class="setup"><div class="setup-hd"><h3>B · Her own shop, owned (WooCommerce)</h3><span class="tag t-later">Current plan</span></div>
+      <div class="flow"><span class="node">Customer</span><span class="arr">→</span><span class="node"><b>WooCommerce shop</b> (design as a theme)</span><span class="arr">↔</span><span class="node db">WooCommerce database</span><span class="arr">·</span><span class="node">Basket → Stripe or WooPayments</span><span class="arr">→</span><span class="node">Maker&rsquo;s bank</span></div>
+      <div class="facts"><div><span class="k">Price, stock, photos</span>Edited in the WooCommerce admin or its phone app.</div><div><span class="k">Stock after a sale</span>Goes to zero by itself; the piece disappears.</div><div><span class="k">Three things to test first</span>1. Two buyers with the same piece in their baskets. 2. One small real payment marks the order paid by itself. 3. Adding a piece from a phone in under two minutes.</div><div><span class="k">Per year</span>≈ 130 fixed (hosting + domain) + 1.5% + 20&ndash;25p per sale</div></div></div>
+
+    <div class="setup"><div class="setup-hd"><h3>C · Her own shop, rented (Shopify)</h3><span class="tag t-alt">No upkeep, monthly fee</span></div>
+      <div class="flow"><span class="node">Customer</span><span class="arr">→</span><span class="node"><b>Shopify shop</b></span><span class="arr">↔</span><span class="node db">Shopify&rsquo;s database</span><span class="arr">·</span><span class="node">Basket → Shopify Payments</span><span class="arr">→</span><span class="node">Maker&rsquo;s bank</span></div>
+      <div class="facts"><div><span class="k">Price, stock, photos</span>Edited in Shopify&rsquo;s app.</div><div><span class="k">Ownership</span>Rented. Stop paying and the shop is gone; products can be exported.</div><div><span class="k">Upkeep</span>None technical.</div><div><span class="k">Per year</span>≈ 240 fixed (plan + domain) + 2% + 25p per sale</div></div></div>
+
+    <div class="setup"><div class="setup-hd"><h3>D · Her own shop, rented (Square Online)</h3><span class="tag t-alt">Best if the stall uses Square</span></div>
+      <div class="flow"><span class="node">Customer</span><span class="arr">→</span><span class="node"><b>Square Online shop</b></span><span class="arr">↔</span><span class="node db">Square item list</span><span class="arr">↔</span><span class="node">Card reader at the stall</span><span class="arr">·</span><span class="node">Basket → Square</span><span class="arr">→</span><span class="node">Maker&rsquo;s bank</span></div>
+      <div class="facts"><div><span class="k">Price, stock, photos</span>Edited in Square&rsquo;s app; the same list serves stall and website.</div><div><span class="k">Limits</span>Free plan: a square.site address and Square branding. Own domain from about £20 a month.</div><div><span class="k">Upkeep</span>None technical.</div><div><span class="k">Per year</span>0 fixed (free plan) + 1.4% + 25p per sale</div></div></div>
+  <div class="setup"><div class="setup-hd"><h3>E · Her own shop, rented (Wix)</h3><span class="tag t-alt">Most used in the UK</span></div>
+      <div class="flow"><span class="node">Customer</span><span class="arr">→</span><span class="node"><b>Wix shop</b></span><span class="arr">↔</span><span class="node db">Wix&rsquo;s database</span><span class="arr">·</span><span class="node">Basket → Wix Payments</span><span class="arr">→</span><span class="node">Maker&rsquo;s bank</span></div>
+      <div class="facts"><div><span class="k">Price, stock, photos</span>Edited in Wix&rsquo;s app.</div><div><span class="k">Ownership</span>Rented. A Wix site cannot be moved to another system; it would be rebuilt.</div><div><span class="k">Upkeep</span>None technical.</div><div><span class="k">Per year</span>≈ 200 fixed (plan + domain after year one) + 2.1% + 20p per sale</div></div></div>
+  </section>
+
+  <section>
+    <span class="lbl">What each total is made of</span>
+    <h2>Costs line by line, per year</h2>
+    <p class="col">Pounds, approximate. The builder&rsquo;s fee and any paid upkeep come on top of every column. Hosting prices in the UK are usually shown before 20% VAT.</p>
+    <div class="scroll"><table class="tight">
+<thead><tr><th></th><th>A<span class="nm">Etsy</span></th><th>A<span class="nm">Folksy</span></th><th>B<span class="nm">WooCommerce + Stripe</span></th><th>C<span class="nm">Shopify Basic</span></th><th>D<span class="nm">Square Online</span></th><th>E<span class="nm">Wix Core</span></th></tr></thead>
+<tbody>
+<tr><th>Platform or plan</th><td class="num">0</td><td class="num">0&ndash;75</td><td class="num">0</td><td class="num">228</td><td class="num">≈ 240</td><td class="num">192</td></tr>
+<tr><th>Hosting</th><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">≈ 70&ndash;170</td><td class="num">included</td><td class="num">included</td><td class="num">included</td></tr>
+<tr><th>Domain (.co.uk)</th><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">≈ 12</td><td class="num">≈ 12</td><td class="num">included</td><td class="num">≈ 12</td></tr>
+<tr><th>Listing fees</th><td class="num">≈ 10</td><td class="num">≈ 11</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+<tr><th>Total fixed</th><td class="num"><b>≈ 10</b></td><td class="num"><b>≈ 11&ndash;75</b></td><td class="num"><b>≈ 80&ndash;180</b></td><td class="num"><b>≈ 240</b></td><td class="num"><b>≈ 240</b></td><td class="num"><b>≈ 200</b></td></tr>
+<tr><th>Fee on a £25 sale</th><td class="num">≈ £3.10&ndash;3.70</td><td class="num">≈ £2.38</td><td class="num">£0.58</td><td class="num">£0.75</td><td class="num">£0.60</td><td class="num">£0.73</td></tr>
+<tr><th>All-in, 10 orders a month</th><td class="num">≈ 380&ndash;460</td><td class="num">≈ 300&ndash;360</td><td class="num y"><b>≈ 200</b></td><td class="num">≈ 330</td><td class="num">≈ 312</td><td class="num">≈ 290</td></tr>
+<tr><th>All-in, 30 orders a month</th><td class="num">≈ 1,130&ndash;1,350</td><td class="num">≈ 870&ndash;930</td><td class="num y"><b>≈ 340</b></td><td class="num">≈ 510</td><td class="num">≈ 456</td><td class="num">≈ 465</td></tr>
+</tbody></table></div>
+<p class="col muted" style="font-size:13.5px"><b>What sits in each line.</b> Plan: Folksy Plus is optional (£75 a year); Shopify Basic is £19 a month paid yearly (£300 a year if paid monthly); Square Online Plus is from £20 a month and is needed for an own address (0 on the free plan with a square.site address); Wix Core is £16 a month paid yearly, before VAT, and its domain is usually free for the first year only. Hosting: shared WordPress hosting at renewal price, about £6&ndash;14 a month. Domain: Square includes it for the first year (then to check). Listing fees: 20 pieces on show; Etsy about 16p per listing per four months, Folksy 15p + VAT (0 on Plus). Orders are £25 each, so 10 a month is £3,000 a year and 30 a month is £9,000. <b>Not in any total:</b> the builder&rsquo;s fee, paid upkeep for B, VAT on hosting and on marketplace fees where it applies, non-UK cards, refunds, postage and packaging.</p>
+    <div class="rule"><b>How to read it.</b> With her own address, the four shops cost within about £130&ndash;170 a year of each other; the owned shop (B) is cheapest to run and the only one that needs upkeep. A marketplace costs several times more per sale but brings its own shoppers and needs no build. <b>At this size the choice is about who does the upkeep and what happens at the market stall, not about fees.</b></div>
+  </section>
+
+  <section>
+    <span class="lbl">Payment in detail</span>
+    <h2>Payment providers, UK, online</h2>
+    <div class="scroll"><table style="min-width:900px">
+      <thead><tr><th>Provider</th><th>Per month</th><th>Per sale, UK card</th><th>Non-UK cards</th><th>Works with</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><th>Stripe</th><td class="num">0</td><td class="num"><b>1.5% + 20p</b></td><td>EEA 2.5% + 20p; others about 3.15&ndash;3.25% + 20p</td><td>B</td><td>Business and premium cards cost more.</td></tr>
+        <tr><th>WooPayments</th><td class="num">0</td><td class="num"><b>1.5% + 25p</b></td><td>+2%</td><td>B</td><td>WooCommerce&rsquo;s own service, built on Stripe; managed inside the shop admin.</td></tr>
+        <tr><th>Square</th><td class="num">0</td><td class="num"><b>1.4% + 25p</b></td><td>2.5% + 25p</td><td>D</td><td>In person 1.75%. One stock list for stall and website.</td></tr>
+        <tr><th>PayPal</th><td class="num">0</td><td class="num"><b>2.9% + 30p</b><span class="nm">from a PayPal account</span></td><td>surcharges apply</td><td>B, C; D on paid plan</td><td>1.2% + 30p for a card without a PayPal account (eligibility applies). A second button, not the main one.</td></tr>
+        <tr><th>Shopify Payments</th><td class="num">in the plan</td><td class="num"><b>2% + 25p</b><span class="nm">Basic plan</span></td><td>3.1% + 25p</td><td>C</td><td>Using another provider inside Shopify adds 2% on Basic.</td></tr>
+        <tr><th>Wix Payments</th><td class="num">in the plan</td><td class="num"><b>2.1% + 20p</b></td><td>to check</td><td>E</td><td>No extra Wix fee on product sales. American Express 3.1% + 20p.</td></tr>
+        <tr><th>Etsy Payments</th><td class="num">0</td><td class="num"><b>4% + 20p</b><span class="nm">plus 6.5% transaction fee</span></td><td>&mdash;</td><td>A</td><td>Plus a regulatory fee (sources give 0.32% and 0.48%) and VAT on fees. Offsite ads can add more.</td></tr>
+        <tr><th>Folksy</th><td class="num">0&ndash;£7.50</td><td class="num"><b>6% + VAT</b><span class="nm">commission on item price, not postage</span></td><td>&mdash;</td><td>A</td><td>The buyer pays into the maker&rsquo;s own Stripe or PayPal, so that provider&rsquo;s fee is added.</td></tr>
+        <tr><th>Bank transfer</th><td class="num">0</td><td class="num"><b>0</b></td><td>&mdash;</td><td>B</td><td>Free, but orders are checked and marked paid by hand.</td></tr>
+      </tbody></table></div>
+    <p class="col muted" style="font-size:14px">Apple Pay and Google Pay are not separate providers: they come with the card provider and cost the same as a card.</p>
+
+    <h3 style="margin-top:22px">Calculator</h3>
+    <p class="col">Type the real numbers once they are known.</p>
+    <div class="card" style="margin-bottom:12px"><div class="grid2" style="gap:14px">
+      <label class="col" style="font-size:14px">Orders per month<br><input id="o" type="number" min="0" value="10" style="width:120px;font:inherit;font-family:var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:3px;margin-top:5px"></label>
+      <label class="col" style="font-size:14px">Average order, £<br><input id="v" type="number" min="0" step="1" value="25" style="width:120px;font:inherit;font-family:var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:3px;margin-top:5px"></label>
+      <label class="col" style="font-size:14px">Hosting for WooCommerce, £ per year<br><input id="h" type="number" min="0" step="10" value="120" style="width:120px;font:inherit;font-family:var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:3px;margin-top:5px"></label>
+      <div class="col muted" style="font-size:13px" id="sum"></div>
+    </div></div>
+    <p class="col muted" style="font-size:13.5px"><b>How it calculates.</b> Total per year = the fixed costs from &ldquo;Costs line by line&rdquo; above + the fee per sale from the &ldquo;Payment providers&rdquo; table above &times; the number of orders. UK cards only. <b>A · Etsy:</b> £10 listings + per order 6.5% + 4% + 20p + 0.48% + 16p relisting, plus 10% as an allowance for VAT on fees. <b>A · Folksy:</b> £75 Plus plan + per order 6% + VAT commission and Stripe&rsquo;s 1.5% + 20p. <b>B:</b> the hosting figure typed above + £12 domain + Stripe&rsquo;s 1.5% + 20p. <b>C:</b> £240 (plan and domain) + 2% + 25p. <b>D:</b> £240 (Plus plan) + 1.4% + 25p. <b>E:</b> £204 (Core plan £192 + £12 domain) + 2.1% + 20p.</p>
+    <div class="scroll"><table style="min-width:700px"><thead><tr><th>Option</th><th>Fixed per year</th><th>Fees per year</th><th>Total per year</th><th>As % of sales</th></tr></thead><tbody id="calc"></tbody></table></div>
+  </section>
+
+  <section>
+    <span class="lbl">Before choosing</span>
+    <h2>Facts that decide it</h2>
+    <div class="grid2">
+      <div class="card"><h3>Open questions</h3><ol class="qs"><li>How are cards taken at the market today: which reader, if any?</li><li>How many pieces sell in a month, and at what typical price?</li><li>Who looks after the site after launch, and is that paid?</li><li>UK only, or posting abroad?</li><li>Is an own address and own look essential from day one?</li></ol></div>
+      <div class="card"><h3>Not verified yet</h3><ul><li>UK rules for selling online: business details shown, the buyer&rsquo;s right to cancel, returns, privacy.</li><li>Self-employed registration and business bank account; what each provider requires.</li><li>VAT position at this turnover.</li><li>One-of-a-kind stock in Shopify and Square Online (short trials).</li><li>Square Online plan prices and domain terms after the first year.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <span class="lbl">Notes</span>
+    <h2>Details behind the table</h2>
+    <p class="col muted" style="font-size:14px"><b>Labels and sales figures.</b> Easy, Easy / Medium and the design labels are judgements from how each system works, not yet tried with the maker herself. The two sales columns assume an average order of <b>£25</b>: 10 orders a month (£3,000 a year) and 30 orders a month (£9,000 a year). £25 is a placeholder until real prices are known; the calculator takes any figure. The builder&rsquo;s fee and any paid upkeep come on top of every row.</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="card"><h3>When a piece sells</h3><ul><li><b>Sold online:</b> in all five options (Wix still to confirm in a trial) the piece disappears from the shop by itself. Each piece is listed with a quantity of one.</li><li><b>Sold at the market:</b> someone takes it off the website by hand. The one exception is D, if cards at the stall are taken with a Square reader: stall and website then share one list.</li></ul></div>
+      <div class="card"><h3>Considered and set aside: a page with Pay buttons</h3><ul><li>Her own simple page with one payment link per piece, and no basket.</li><li>Cheapest to run (about £12 a year plus card fees), but every new piece needs two separate jobs, and a sold piece stays on the page until someone removes it.</li><li>Set aside because a basket and checkout were asked for.</li></ul></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Sources, read 28 Nov 2026.</b> Stripe UK: merchanthq.co.uk/fees/stripe · accledger.com/blog/stripe-fees-uk · docs.stripe.com/payment-links/customize (limit on payments) · WooPayments: woocommerce.com/document/woopayments/fees · epossavings.co.uk/woopayments-fees-uk · Square UK: squareup.com/gb/legal/general/fees · squareup.com/gb/en/online-store/plans · squareup.com/gb/en/point-of-sale/retail/pricing · PayPal UK: paypal.com/uk/business/paypal-business-fees · merchantswitch.com/blog/paypal-business-fees-uk · Shopify UK: dashvue.co.uk/blog/shopify-fees-uk-guide · elmsagency.com/insights/shopify-pricing-uk · Etsy UK: startupcosts.co.uk/articles/how-much-to-open-an-etsy-shop-uk · marginwise.co.uk/etsy-fee-calculator · Folksy: folksy.com/selling · folksy.uservoice.com (fees policy) · Hosting and domains: expre.co.uk/how-much-does-web-hosting-cost-uk · 365i.co.uk (renewal prices) · bearhost.com (domain prices) · Wix UK: contractoruk.com/websites/wix-pricing-uk · expertsure.com/uk/web-design/wix-pricing-uk · UK platform share: resourcera.com/data/retail/ecommerce-stores-in-uk (BuiltWith).</p>
+    <p>Marina Ermina · mermina.github.io · built with AI assistance</p>
+  </footer>
+</div>
+<script>
+const f=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function run(){
+  const o=+document.getElementById('o').value||0, v=+document.getElementById('v').value||0, h=+document.getElementById('h').value||0;
+  const n=o*12, sales=n*v;
+  document.getElementById('sum').innerHTML='At '+o+' orders × £'+v+' that is <b>'+f(sales)+'</b> of sales a year.';
+  const rows=[
+   ['A · Etsy',10,n*(v*0.065+v*0.04+0.20+v*0.0048+0.16)*1.1],
+   ['A · Folksy (Plus)',75,n*(v*0.072+v*0.015+0.20)],
+   ['B · WooCommerce + Stripe',h+12,n*(v*0.015+0.20)],
+   ['C · Shopify Basic',240,n*(v*0.02+0.25)],
+   ['D · Square Online, own address',240,n*(v*0.014+0.25)],
+   ['E · Wix Core',204,n*(v*0.021+0.20)]];
+  const min=Math.min(...rows.map(r=>r[1]+r[2]));
+  document.getElementById('calc').innerHTML=rows.map(r=>{const t=r[1]+r[2];return '<tr><th>'+r[0]+'</th><td class="num">'+f(r[1])+'</td><td class="num">'+f(r[2])+'</td><td class="num'+(t===min?' y':'')+'"><b>'+f(t)+'</b></td><td class="num">'+(sales?(t/sales*100).toFixed(1)+'%':'&mdash;')+'</td></tr>'}).join('');
+}
+['o','v','h'].forEach(i=>document.getElementById(i).addEventListener('input',run));run();
+</script>
+</body></html>
