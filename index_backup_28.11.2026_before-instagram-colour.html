@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pots In Pieces · design draft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Visual world: her business card. Off-white, dark brown ink, her green-and-red pattern as the
+   top edge of the page with the dark line under it, kraft-box tags. */
+:root{
+  --glaze:#F8F4EA; --paper:#FFFDF8; --ink:#34261F; --ink2:#6B5B52; --line:#E4DCCB;
+  --leaf:#5F7D1F; --leaf-bright:#7C9A2E; --leaf-soft:#E9EFD6; --berry:#C23A2E; --kraft:#C6A47A; --kraft-ink:#4A3524;
+  --display:"Young Serif",Georgia,"Times New Roman",serif;
+  --body:"Karla","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--glaze);color:var(--ink);font:17px/1.6 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* the pattern is the edge of the site: redrawn from her business card (assets/pattern.svg) */
+.band{height:120px;background:var(--paper) url("assets/pattern.svg") center top/120px 120px;border-bottom:7px solid var(--ink)}
+.band.foot{height:60px;background:var(--paper) url("assets/pattern.svg") center top/60px 60px;border:0;border-top:5px solid var(--ink)}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.brand{display:block;line-height:0}.brand img{height:48px;width:auto}
+nav{display:flex;align-items:center;gap:24px;font-size:16px}
+nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+nav a:hover,nav a:focus-visible{border-color:var(--berry)}
+nav a.basket{border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:500}
+.basket span{display:inline-block;min-width:1.4em;text-align:center;background:var(--leaf-bright);color:#fff;border-radius:999px;margin-left:6px;font-size:14px}
+.social{display:flex;gap:8px;margin-left:6px;padding-left:18px;border-left:1px solid var(--line)}
+nav .social a:has(img){border:0;padding:0;background:none;line-height:0}
+nav .social a{font-size:13.5px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--paper)}
+nav .social a:hover,nav .social a:focus-visible{border-color:var(--ink)}
+
+/* hero: her three lines from the card + a gallery */
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;padding:28px 0 44px}
+.hero h1{font-family:var(--display);font-weight:400;margin:0 0 20px;line-height:1.08}
+.hero h1 .l1{display:block;font-size:clamp(28px,3.5vw,44px);color:var(--ink);white-space:nowrap}
+.hero h1 .l2{display:block;font-size:clamp(20px,2.2vw,26px);color:var(--ink2);font-style:italic;margin:8px 0 6px}
+.hero h1 .l3{display:block;font-size:clamp(28px,3.5vw,44px);color:var(--leaf)}
+.hero p{font-size:19px;color:var(--ink2);max-width:28em;margin:0 0 24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 26px;border-radius:999px;font:700 16px var(--body);border:0;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--leaf)}
+.gallery{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;background:var(--line);aspect-ratio:4/3}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.gbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,253,248,.92);color:var(--ink);font:400 22px/1 var(--body);cursor:pointer;box-shadow:0 2px 10px rgba(52,38,31,.25)}
+.gbtn.prev{left:12px}.gbtn.next{right:12px}
+.gbtn:hover,.gbtn:focus-visible{background:#fff}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--line);padding:0;cursor:pointer}
+.dots button[aria-current=true]{background:var(--ink)}
+.swing{position:absolute;left:-8px;top:18px;background:var(--kraft);color:var(--kraft-ink);font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:8px 16px 8px 12px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+
+/* about, straight after the hero */
+.about{background:var(--paper);border-block:1px solid var(--line);padding:44px 0}
+.about .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.about h2,.shop h2,.market h2{font-family:var(--display);font-weight:400;font-size:36px;margin:0 0 6px}
+.about .q{font-family:var(--display);font-size:23px;line-height:1.35;margin:0 0 12px;color:var(--leaf)}
+.about p{font-size:18px;margin:0 0 10px}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:baseline}
+.steps .n{font-family:var(--display);color:var(--leaf-bright);font-size:26px;line-height:1}
+.steps b{font-family:var(--display);font-weight:400;font-size:20px}
+.steps span.d{color:var(--ink2);font-size:16px}
+.about img{border-radius:8px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.todo{display:inline-block;background:var(--leaf-soft);color:#4B5E17;font-size:13.5px;border-radius:4px;padding:2px 8px;font-weight:500}
+
+/* shop */
+.shop{padding:44px 0 28px}
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+.shop-head p{margin:0;color:var(--ink2);max-width:26em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
+.piece{position:relative;display:flex;flex-direction:column}
+.piece .ph{aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:var(--line)}
+.piece img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.piece:hover img{transform:scale(1.045)}
+.tag{position:absolute;top:12px;left:-6px;background:var(--kraft);color:var(--kraft-ink);font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px 6px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
+.piece h3{font:500 18px var(--body);margin:12px 0 2px}
+.piece .meta{color:var(--ink2);font-size:15px;margin:0 0 10px}
+.piece .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:8px}
+.price{font-family:var(--display);font-size:18px;color:var(--ink2)}
+.add{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font:700 14px var(--body);cursor:pointer;color:var(--ink)}
+.add:hover,.add:focus-visible{background:var(--ink);color:#fff}
+.piece.sold .ph img{filter:grayscale(.75) opacity(.6)}
+.piece.sold .tag{background:var(--ink);color:#fff}
+.piece.sold .add{border-color:var(--line);color:var(--ink2);cursor:default;background:none}
+.note{margin:26px 0 0;font-size:15px;color:var(--ink2);border-left:3px solid var(--leaf-bright);padding:4px 0 4px 14px;max-width:44em}
+
+.market{background:var(--paper);border-top:1px solid var(--line);padding:44px 0}
+.market .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.market img{border-radius:8px}
+.market p{font-size:18px;color:var(--ink2)}
+footer{padding:26px 0 34px;font-size:15px;color:var(--ink2)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.draft{position:fixed;left:14px;bottom:14px;z-index:5;background:var(--ink);color:#F3E9DA;font-size:12.5px;padding:7px 12px;border-radius:6px;max-width:min(92vw,420px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.draft b{color:#fff}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+@media (max-width:900px){
+  .band{height:80px;background-size:80px 80px}
+  .hero,.about .wrap,.market .wrap{grid-template-columns:1fr;gap:28px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  nav a.menu{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="band" role="presentation" id="top"></div>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><img src="assets/wordmark.png" alt="Pots In Pieces" width="270" height="48"></a>
+    <nav aria-label="Main">
+      <a class="menu" href="#about">About</a>
+      <a class="menu" href="#shop">Shop</a>
+      <a class="menu" href="#market">Find me</a>
+      <a class="basket" href="#shop" aria-label="Basket">Basket <span id="count">0</span></a>
+      <span class="social">
+        <a href="https://www.instagram.com/pots_in_pieces/" aria-label="Pots In Pieces on Instagram"><img src="assets/instagram.svg" alt="Instagram" width="26" height="26" onerror="if(this.src.endsWith('.svg')){this.src='assets/instagram.png'}else{this.replaceWith('Instagram')}"></a>
+        <a href="#market" aria-label="Pots In Pieces on Facebook (link to come)"><img src="assets/facebook.svg" alt="Facebook" width="26" height="26" onerror="if(this.src.endsWith('.svg')){this.src='assets/facebook.png'}else{this.replaceWith('Facebook')}"></a>
+      </span>
+    </nav>
+  </header>
+</div>
+
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1><span class="l1">Handcrafted Jewellery</span><span class="l2">made from</span><span class="l3">Broken China</span></h1>
+      <p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p>
+      <a class="btn" href="#shop">See the pieces</a>
+    </div>
+    <div>
+      <div class="gallery" aria-roledescription="carousel" aria-label="Pieces shown with the china they were made from">
+        <div class="slides" id="slides" tabindex="0">
+          <img src="assets/hero.jpg" alt="A blue and gold patterned plate with two pendants and a brooch cut from the same china">
+          <img src="assets/p07.jpg" alt="A plate with a teal and lilac pattern beside pendants and earrings made from it">
+          <img src="assets/p03.jpg" alt="A saucer with pink blossom next to pendants made from the same pattern">
+          <img src="assets/p05.jpg" alt="A saucer with a brown sunburst border beside earrings and pendants made from it">
+          <img src="assets/p12.jpg" alt="Green and blue earrings and pendants in their gift boxes">
+        </div>
+        <span class="swing">Every piece one of a kind</span>
+        <button class="gbtn prev" id="prev" aria-label="Previous photo">&#8249;</button>
+        <button class="gbtn next" id="next" aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About Pots In Pieces</h2>
+      <p class="q">Beautiful, unique jewellery, made from plate to pendant.</p>
+      <p>Caroline makes every piece by hand and sells at a market each weekend. Customers kept asking whether they could buy online, so here it is.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><span><b>An unloved plate</b><br><span class="d">Each piece starts as china or porcelain that is broken or no longer wanted.</span></span></li>
+        <li><span class="n">2</span><span><b>The best of the pattern</b><br><span class="d">The part of the pattern that makes the piece is chosen and shaped by hand.</span></span></li>
+        <li><span class="n">3</span><span><b>One unique piece</b><br><span class="d">Each piece exists only once. When it is sold, it leaves the shop.</span></span></li>
+      </ol>
+      <p style="margin-top:14px"><span class="todo">To come from Caroline: her story in her own words</span></p>
+    </div>
+    <img src="assets/p09.jpg" alt="A plate with orange flowers beside a pendant and earrings made from it">
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="shop" id="shop">
+    <div class="shop-head">
+      <h2>In the shop now</h2>
+      <p>Pendants, earrings and brooches. Each one is shown with the china it came from.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">How buying will work in the real shop: choose a piece, pay by card, and it is posted to you. Because there is only one of each, a piece disappears from the shop as soon as someone buys it.</p>
+  </section>
+</div>
+
+<section class="market" id="market">
+  <div class="wrap">
+    <img src="assets/stall.jpg" alt="The Pots In Pieces market stall with rows of boxed jewellery and a banner">
+    <div>
+      <h2>Find me at the market</h2>
+      <p>Come and see the pieces in person.</p>
+      <p><span class="todo">To confirm with Caroline: which market, which days</span></p>
+      <p>Instagram <a href="https://www.instagram.com/pots_in_pieces/">@pots_in_pieces</a> · Facebook: Pots In Pieces</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="band foot" role="presentation"></div>
+<footer><div class="wrap"><span>Pots In Pieces · handcrafted jewellery made from broken china</span><span>Design draft by Marina Ermina, 28 Nov 2026</span></div></footer>
+<div class="draft"><b>Design draft</b> · sample names, no prices yet · not a live shop · wording to be approved by Caroline</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Sample data only: names describe the photo; prices are not known yet.
+const pieces=[
+ ["p01","Blue leaf pendant","Pendant on a silver chain"],
+ ["p02","Blue mosaic pendants","Two pendants"],
+ ["p03","Pink blossom pendants","Pendants on silver chains"],
+ ["p04","Blue and green leaf pendant","Pendant on a silver chain","sold"],
+ ["p05","Sunburst set","Pendants and earrings"],
+ ["p06","Blue flower pendant","Pendant on a silver chain"],
+ ["p07","Teal and lilac set","Pendants and earrings"],
+ ["p08","Squares and circles pendant","Pendant on a silver chain"],
+ ["p09","Orange flower set","Pendant and earrings"],
+ ["p10","Yellow flower earrings","Drop earrings"],
+ ["p11","Mustard stripe set","Pendant and brooch"],
+ ["p12","Green and blue set","Pendants and earrings"]
+];
+const grid=document.getElementById('grid'),toast=document.getElementById('toast'),count=document.getElementById('count');
+let n=0,t;
+pieces.forEach(([id,name,meta,sold])=>{
+  const a=document.createElement('article');a.className='piece'+(sold?' sold':'');
+  a.innerHTML=`<div class="ph"><img src="assets/${id}.jpg" alt="${name}, shown with the china it was made from" loading="lazy"></div>
+  <span class="tag">${sold?'Sold':'One of a kind'}</span>
+  <h3>${name}</h3><p class="meta">${meta}</p>
+  <div class="row"><span class="price">${sold?'Found a home':'Price to come'}</span>
+  <button class="add" ${sold?'disabled':''}>${sold?'Sold':'Add to basket'}</button></div>`;
+  if(!sold)a.querySelector('.add').addEventListener('click',e=>{
+    n++;count.textContent=n;e.target.textContent='In basket';e.target.disabled=true;
+    toast.textContent='Added. In the real shop this piece is now reserved for you.';toast.classList.add('on');
+    clearTimeout(t);t=setTimeout(()=>toast.classList.remove('on'),2600);
+  });
+  grid.appendChild(a);
+});
+
+// hero gallery
+const sl=document.getElementById('slides'),dots=document.getElementById('dots'),imgs=[...sl.children];let cur=0,timer;
+const go=i=>{cur=(i+imgs.length)%imgs.length;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});mark()};
+const mark=()=>[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+imgs.forEach((_,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Photo '+(i+1));d.onclick=()=>{go(i);stop()};dots.appendChild(d)});
+document.getElementById('prev').onclick=()=>{go(cur-1);stop()};document.getElementById('next').onclick=()=>{go(cur+1);stop()};
+sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;mark()}});
+const stop=()=>clearInterval(timer);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),4500);
+sl.addEventListener('pointerdown',stop);mark();
+</script>
+</body>
+</html>

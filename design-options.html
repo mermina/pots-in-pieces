@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Pots In Pieces · header and font options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Sorts+Mill+Goudy:ital@0;1&family=Federo&family=Josefin+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--glaze:#F8F4EA;--paper:#FFFDF8;--ink:#34261F;--ink2:#6B5B52;--line:#E4DCCB;--leaf:#5F7D1F;--leaf-bright:#7C9A2E;--kraft:#C6A47A;--kraft-ink:#4A3524;--pat:url("assets/pattern.svg")}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E2D2;color:var(--ink);font:17px/1.6 "Karla","Helvetica Neue",Arial,sans-serif}
+.page{max-width:1500px;margin:0 auto;padding:28px 24px 80px}
+h1{font:400 30px/1.2 "Young Serif",Georgia,serif;margin:0 0 4px}
+.lead{color:var(--ink2);margin:0 0 22px;max-width:48em}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cell{text-decoration:none;color:inherit;display:block}
+.cap,h2{font:700 17px/1.3 "Karla",sans-serif;margin:0 0 8px}
+.cap b,h2 b{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;margin-right:8px;font-size:15px}
+h2{margin:46px 0 10px}h2 small{font-weight:400;color:var(--ink2);font-size:16px}
+.thumb,.big{border:1px solid #D0C6B1;border-radius:10px;overflow:hidden;background:var(--glaze);box-shadow:0 6px 22px rgba(52,38,31,.14)}
+.thumb{position:relative;aspect-ratio:1200/640}
+.thumb .frame{width:1200px;transform-origin:0 0;transform:scale(var(--s,.35));position:absolute;left:0;top:0}
+.cell:hover .thumb{border-color:var(--ink)}
+.frame{background:var(--glaze)}
+.inner{max-width:1120px;margin:0 auto;padding:0 24px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.brand img{height:48px;width:auto;display:block}
+.nav{display:flex;align-items:center;gap:24px;font-size:16px}
+.nav .basket{border:1.5px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:500;background:rgba(255,253,248,.75)}
+.nav .basket i{font-style:normal;display:inline-block;min-width:1.4em;text-align:center;background:var(--leaf-bright);color:#fff;border-radius:999px;margin-left:6px;font-size:14px}
+.soc{display:flex;gap:8px;padding-left:18px;border-left:1px solid var(--line)}.soc img{width:26px;height:26px;display:block}
+.band{height:120px;background:var(--paper) var(--pat) center top/120px 120px;border-bottom:7px solid var(--ink)}
+.fadehead{position:relative;height:160px;background:var(--paper) var(--pat) center top/120px 120px;border-bottom:7px solid var(--ink)}
+.fadehead::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(248,244,234,.93) 0,rgba(248,244,234,.86) 38%,rgba(248,244,234,0) 72%)}
+.fadehead .inner{position:relative}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;padding:28px 0 40px}
+.t{font:400 44px/1.08 "Young Serif",Georgia,serif;white-space:nowrap}
+.t em{display:block;font-size:26px;color:var(--ink2);margin:8px 0 6px}.t span{color:var(--leaf)}
+.hero p{font-size:19px;color:var(--ink2);max-width:28em;margin:20px 0 24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;padding:13px 26px;border-radius:999px;font-size:16px}
+.pic{position:relative}.pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}
+.swing{position:absolute;left:-8px;top:18px;font-style:normal;background:var(--kraft);color:var(--kraft-ink);font:700 12px "Karla",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px 8px 12px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+/* fonts */
+.fonts{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.f{background:var(--glaze);border:1px solid #D5CCB9;border-radius:10px;padding:24px 26px 22px}
+.f .lab{font:700 13px/1.4 "Karla",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
+.f .lab b{background:var(--ink);color:#fff;border-radius:999px;padding:2px 10px;margin-right:8px;letter-spacing:0}
+.f .hd{font-size:36px;line-height:1.1;margin:0}
+.f .hd em{display:block;font-size:21px;color:var(--ink2);margin:6px 0 4px}
+.f .hd span{color:var(--leaf)}
+.f .sub{font-size:24px;margin:20px 0 6px}
+.f p{margin:0 0 14px;color:var(--ink2)}
+.f .btn{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700;font-size:15px}
+.f .why{font:400 14.5px/1.5 "Karla",sans-serif;color:var(--ink2);border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.note{font-size:15px;color:var(--ink2);border-left:3px solid var(--leaf-bright);padding:4px 0 4px 14px;max-width:50em;margin-top:22px}
+.fonts{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.row,.fonts{grid-template-columns:1fr}}
+</style></head><body><div class="page">
+<h1>Pots In Pieces: header and font options</h1>
+<p class="lead">First, three ways to arrange the top of the page, side by side; the <a href="#fonts">lettering options</a> are further down. Click one to see it at full size below. Only the top differs; the rest of the page and the footer strip stay the same.</p>
+<div class="row"><a class="cell" href="#optA"><div class="cap"><b>A</b>Pattern first, menu under it</div><div class="thumb"><div class="frame"><div class="band"></div><div class="inner"><div class="bar"><span class="brand"><img src="assets/wordmark.png" alt="Pots In Pieces"></span><span class="nav"><span>About</span><span>Shop</span><span>Find me</span><span class="basket">Basket <i>0</i></span><span class="soc"><img src="assets/instagram-gradient.png" alt="Instagram"><img src="assets/facebook.png" alt="Facebook"></span></span></div></div><div class="inner"><div class="hero"><div><div class="t">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div><p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p><b class="btn">See the pieces</b></div><div class="pic"><img src="assets/hero.jpg" alt=""><i class="swing">Every piece one of a kind</i></div></div></div></div></div></a><a class="cell" href="#optB"><div class="cap"><b>B</b>Menu first, pattern under it</div><div class="thumb"><div class="frame"><div class="inner"><div class="bar"><span class="brand"><img src="assets/wordmark.png" alt="Pots In Pieces"></span><span class="nav"><span>About</span><span>Shop</span><span>Find me</span><span class="basket">Basket <i>0</i></span><span class="soc"><img src="assets/instagram-gradient.png" alt="Instagram"><img src="assets/facebook.png" alt="Facebook"></span></span></div></div><div class="band"></div><div class="inner"><div class="hero"><div><div class="t">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div><p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p><b class="btn">See the pieces</b></div><div class="pic"><img src="assets/hero.jpg" alt=""><i class="swing">Every piece one of a kind</i></div></div></div></div></div></a><a class="cell" href="#optC"><div class="cap"><b>C</b>Menu on the faded pattern</div><div class="thumb"><div class="frame"><div class="fadehead"><div class="inner"><div class="bar"><span class="brand"><img src="assets/wordmark.png" alt="Pots In Pieces"></span><span class="nav"><span>About</span><span>Shop</span><span>Find me</span><span class="basket">Basket <i>0</i></span><span class="soc"><img src="assets/instagram-gradient.png" alt="Instagram"><img src="assets/facebook.png" alt="Facebook"></span></span></div></div></div><div class="inner"><div class="hero"><div><div class="t">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div><p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p><b class="btn">See the pieces</b></div><div class="pic"><img src="assets/hero.jpg" alt=""><i class="swing">Every piece one of a kind</i></div></div></div></div></div></a></div>
+<section id="optA"><h2><b>A</b>Pattern first, menu under it <small>(what the draft has now)</small></h2><div class="big"><div class="frame"><div class="band"></div><div class="inner"><div class="bar"><span class="brand"><img src="assets/wordmark.png" alt="Pots In Pieces"></span><span class="nav"><span>About</span><span>Shop</span><span>Find me</span><span class="basket">Basket <i>0</i></span><span class="soc"><img src="assets/instagram-gradient.png" alt="Instagram"><img src="assets/facebook.png" alt="Facebook"></span></span></div></div><div class="inner"><div class="hero"><div><div class="t">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div><p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p><b class="btn">See the pieces</b></div><div class="pic"><img src="assets/hero.jpg" alt=""><i class="swing">Every piece one of a kind</i></div></div></div></div></div></section><section id="optB"><h2><b>B</b>Menu first, pattern under it <small>(name and menu on a plain background, above the pattern)</small></h2><div class="big"><div class="frame"><div class="inner"><div class="bar"><span class="brand"><img src="assets/wordmark.png" alt="Pots In Pieces"></span><span class="nav"><span>About</span><span>Shop</span><span>Find me</span><span class="basket">Basket <i>0</i></span><span class="soc"><img src="assets/instagram-gradient.png" alt="Instagram"><img src="assets/facebook.png" alt="Facebook"></span></span></div></div><div class="band"></div><div class="inner"><div class="hero"><div><div class="t">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div><p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p><b class="btn">See the pieces</b></div><div class="pic"><img src="assets/hero.jpg" alt=""><i class="swing">Every piece one of a kind</i></div></div></div></div></div></section><section id="optC"><h2><b>C</b>Menu on the faded pattern <small>(pattern pale behind the name and menu, full colour above the dark line)</small></h2><div class="big"><div class="frame"><div class="fadehead"><div class="inner"><div class="bar"><span class="brand"><img src="assets/wordmark.png" alt="Pots In Pieces"></span><span class="nav"><span>About</span><span>Shop</span><span>Find me</span><span class="basket">Basket <i>0</i></span><span class="soc"><img src="assets/instagram-gradient.png" alt="Instagram"><img src="assets/facebook.png" alt="Facebook"></span></span></div></div></div><div class="inner"><div class="hero"><div><div class="t">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div><p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p><b class="btn">See the pieces</b></div><div class="pic"><img src="assets/hero.jpg" alt=""><i class="swing">Every piece one of a kind</i></div></div></div></div></div></section>
+<section id="fonts"><h1 style="margin-top:64px">Lettering (fonts)</h1>
+<p class="lead">A font is the style of the letters. A website normally uses two: one with character for headings, and a plain, easy one for the reading text and buttons. Each box shows one pair on the same words. The name &ldquo;Pots In Pieces&rdquo; stays as it is on the business card whichever is chosen.</p>
+<div class="fonts">
+  <div class="f" style="font-family:'Karla',sans-serif">
+    <div class="lab"><b>1</b>Young Serif + Karla (now)</div>
+    <div class="hd" style="font-family:'Young Serif',Georgia,serif">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Young Serif',Georgia,serif">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">Sturdy and warm, a little like hand-set print. Strong at small sizes.</div>
+  </div>
+  <div class="f" style="font-family:'Karla',sans-serif">
+    <div class="lab"><b>2</b>Fraunces + Karla</div>
+    <div class="hd" style="font-family:'Fraunces',Georgia,serif">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Fraunces',Georgia,serif">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">Soft, slightly old-fashioned curves. Feels handmade and friendly.</div>
+  </div>
+  <div class="f" style="font-family:'Lato',sans-serif">
+    <div class="lab"><b>3</b>Playfair Display + Lato</div>
+    <div class="hd" style="font-family:'Playfair Display',Georgia,serif">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Playfair Display',Georgia,serif">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">Elegant, with thick and thin strokes. The look many jewellery sites use, so less distinctive.</div>
+  </div>
+  <div class="f" style="font-family:'Karla',sans-serif">
+    <div class="lab"><b>4</b>Cormorant Garamond + Karla</div>
+    <div class="hd" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:40px">Handcrafted Jewellery<em style="font-weight:500">made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:27px">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">Fine and delicate, like engraving. Beautiful large, thin on a phone.</div>
+  </div>
+  <div class="f" style="font-family:'Karla',sans-serif">
+    <div class="lab"><b>5</b>Sorts Mill Goudy + Karla (nearest to the card&rsquo;s text)</div>
+    <div class="hd" style="font-family:'Sorts Mill Goudy',Georgia,serif;font-size:38px">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Sorts Mill Goudy',Georgia,serif">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">An old-style book letter, the same family of shapes as the line &ldquo;Handcrafted Jewellery made from Broken China&rdquo; on the business card. A near match, not the same font.</div>
+  </div>
+  <div class="f" style="font-family:'Karla',sans-serif">
+    <div class="lab"><b>6</b>Josefin Sans + Karla</div>
+    <div class="hd" style="font-family:'Josefin Sans',sans-serif">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Josefin Sans',sans-serif;font-weight:600">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">No serifs (the small feet on letters). Clean, 1920s feel; lets the card lettering be the only decorative one.</div>
+  </div>
+<div class="f" style="font-family:'Karla',sans-serif">
+    <div class="lab"><b>7</b>Federo + Karla (a try at the card&rsquo;s name lettering)</div>
+    <div class="hd" style="font-family:'Federo',sans-serif;">Handcrafted Jewellery<em>made from</em><span>Broken China</span></div>
+    <div class="sub" style="font-family:'Federo',sans-serif">One unique piece</div>
+    <p>Each piece is cut from an antique plate, so no two are the same. When it is sold, it is gone.</p>
+    <span class="btn">See the pieces</span>
+    <div class="why">An art-nouveau letter, the same period feel as the name on the card. Not a match for it; shown to see whether headings in that spirit suit the site.</div>
+  </div>
+  </div>
+
+<p class="note">The fonts load from Google Fonts, so this page needs the internet to show them; without it every box falls back to a standard font and looks alike. All seven pairs are free to use on a website. The font of the name on the business card is not known yet; that is a question for the maker.</p>
+
+</section>
+</div>
+<script>
+function fit(){document.querySelectorAll('.thumb').forEach(function(t){t.style.setProperty('--s',t.clientWidth/1200)})}
+addEventListener('resize',fit);fit();
+</script>
+</body></html>
