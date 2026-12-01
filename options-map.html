@@ -222,7 +222,7 @@ table.tight{min-width:0!important;font-size:13.5px}table.tight th,table.tight td
     <div class="scroll"><table style="min-width:900px">
       <thead><tr><th>Provider</th><th>Per month</th><th>Per sale, UK card</th><th>Non-UK cards</th><th>Works with</th><th>Notes</th></tr></thead>
       <tbody>
-        <tr><th>Stripe</th><td class="num">0</td><td class="num"><b>1.5% + 20p</b></td><td>EEA 2.5% + 20p; others about 3.15&ndash;3.25% + 20p</td><td>B</td><td>Business and premium cards cost more.</td></tr>
+        <tr><th>Stripe</th><td class="num">0</td><td class="num"><b>1.5% + 20p</b></td><td>EEA 2.5% + 20p; others 3.25% + 20p</td><td>B</td><td>Business and premium cards cost more.</td></tr>
         <tr><th>WooPayments</th><td class="num">0</td><td class="num"><b>1.5% + 25p</b></td><td>+2%</td><td>B</td><td>WooCommerce&rsquo;s own service, built on Stripe; managed inside the shop admin.</td></tr>
         <tr><th>Square</th><td class="num">0</td><td class="num"><b>1.4% + 25p</b></td><td>2.5% + 25p</td><td>D</td><td>In person 1.75%. One stock list for stall and website.</td></tr>
         <tr><th>PayPal</th><td class="num">0</td><td class="num"><b>2.9% + 30p</b><span class="nm">from a PayPal account</span></td><td>surcharges apply</td><td>B, C; D on paid plan</td><td>1.2% + 30p for a card without a PayPal account (eligibility applies). A second button, not the main one.</td></tr>
@@ -246,12 +246,33 @@ table.tight{min-width:0!important;font-size:13.5px}table.tight th,table.tight td
     <div class="scroll"><table style="min-width:700px"><thead><tr><th>Option</th><th>Fixed per year</th><th>Fees per year</th><th>Total per year</th><th>As % of sales</th></tr></thead><tbody id="calc"></tbody></table></div>
   </section>
 
+  <section id="abroad">
+    <span class="lbl">Buyers abroad</span>
+    <h2>When the buyer&rsquo;s card is from another country</h2>
+    <p class="col">The fee the shop pays is not set only by where the seller is. It also depends on the country the buyer&rsquo;s card was issued in, and a foreign card costs more in every option. Buyers can pay from almost anywhere in all of them; what limits foreign sales is delivery and customs, not payment.</p>
+    <div class="scroll"><table class="tight" style="min-width:760px">
+      <thead><tr><th>Option</th><th>UK card</th><th>EU card</th><th>Rest of the world</th><th>On a £25 piece<span class="nm">UK / EU / rest</span></th></tr></thead>
+      <tbody>
+        <tr><th>B · WooCommerce + Stripe</th><td class="num"><b>1.5% + 20p</b></td><td class="num">2.5% + 20p</td><td class="num">3.25% + 20p</td><td class="num">58p / 83p / £1.01</td></tr>
+        <tr><th>B · WooCommerce + WooPayments</th><td class="num">1.5% + 25p</td><td>higher: an international fee is added</td><td>higher</td><td class="num">63p / not confirmed</td></tr>
+        <tr><th>C · Shopify Basic</th><td class="num">2% + 25p</td><td>higher</td><td>higher</td><td class="num">75p / about £1.03</td></tr>
+        <tr><th>D · Square Online</th><td class="num">1.4% + 25p</td><td class="num">2.5% + 25p</td><td class="num">2.5% + 25p</td><td class="num">60p / 88p / 88p</td></tr>
+        <tr><th>E · Wix Payments</th><td class="num">2.1% + 20p</td><td>higher: a cross-border fee is added</td><td>higher</td><td class="num">73p / not confirmed</td></tr>
+        <tr><th>A · Etsy, Folksy</th><td colspan="4">Not checked for foreign buyers.</td></tr>
+      </tbody></table></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><h3>What it means</h3><ul><li>The order of the options does not change. A foreign sale costs about 25p to 45p more on a £25 piece, which is small next to the extra postage.</li><li>Stripe stays cheapest for UK and EU cards; Square is slightly cheaper for cards from outside Europe.</li><li><b>Keep prices in pounds only.</b> Stripe adds a further 2% when it has to convert a currency. With prices in pounds the buyer&rsquo;s own bank converts, and the shop does not pay that.</li></ul></div>
+      <div class="card"><h3>What actually limits sales abroad</h3><ul><li><b>Delivery countries:</b> the shop sells only to the countries switched on in its settings. UK only means a foreign buyer cannot finish the order.</li><li><b>Customs:</b> a parcel to the EU needs a customs form, and the buyer may be charged import VAT on arrival.</li><li>The calculator above counts UK cards only.</li></ul></div>
+    </div>
+    <p class="col muted" style="font-size:13.5px">Read 1 Dec 2026. Stripe and Square figures are from their own UK price pages. Shopify&rsquo;s foreign-card rate comes from secondary sources that disagree (3.1% + 25p, or the UK rate plus 2%). WooPayments and Wix confirm on their own pages that a fee is added for foreign cards, but the UK percentage was not found there.</p>
+  </section>
+
   <section>
     <span class="lbl">Before choosing</span>
     <h2>Facts that decide it</h2>
     <div class="grid2">
-      <div class="card"><h3>Open questions</h3><ol class="qs"><li>How are cards taken at the market today: which reader, if any?</li><li>How many pieces sell in a month, and at what typical price?</li><li>Who looks after the site after launch, and is that paid?</li><li>UK only, or posting abroad?</li><li>Is an own address and own look essential from day one?</li></ol></div>
-      <div class="card"><h3>Not verified yet</h3><ul><li>UK rules for selling online: business details shown, the buyer&rsquo;s right to cancel, returns, privacy.</li><li>Self-employed registration and business bank account; what each provider requires.</li><li>VAT position at this turnover.</li><li>One-of-a-kind stock in Shopify and Square Online (short trials).</li><li>Square Online plan prices and domain terms after the first year.</li></ul></div>
+      <div class="card"><h3>Open questions</h3><ol class="qs"><li>How are cards taken at the market today: which reader, if any?</li><li>How many pieces sell in a month, and at what typical price?</li><li>Who looks after the site after launch, and is that paid?</li><li>UK only, or posting abroad? Abroad means higher card fees (see <a href="#abroad">buyers abroad</a>), postage rules per country and customs forms.</li><li>Is an own address and own look essential from day one?</li></ol></div>
+      <div class="card"><h3>Not verified yet</h3><ul><li>UK rules for selling online: business details shown, the buyer&rsquo;s right to cancel, returns, privacy.</li><li>Self-employed registration and business bank account; what each provider requires.</li><li>VAT position at this turnover.</li><li>One-of-a-kind stock in Shopify and Square Online (short trials).</li><li>Square Online plan prices and domain terms after the first year.</li><li>Foreign-card rates for WooPayments, Wix, Shopify, Etsy and Folksy, on each provider&rsquo;s own price page.</li></ul></div>
     </div>
   </section>
 
@@ -266,6 +287,7 @@ table.tight{min-width:0!important;font-size:13.5px}table.tight th,table.tight td
   </section>
 
   <footer>
+    <p><b>Buyers abroad, read 1 Dec 2026.</b> stripe.com/gb/pricing · squareup.com/gb/en/payments/our-fees · woocommerce.com/document/woopayments/fees/pricing-eea-uk-2024 · support.wix.com/en/article/wix-payments-understanding-cross-border-payments · Shopify (secondary): feescalculator.info · airwallex.com/uk/blog/shopify-payments-fees-explained</p>
     <p><b>Sources, read 28 Nov 2026.</b> Stripe UK: merchanthq.co.uk/fees/stripe · accledger.com/blog/stripe-fees-uk · docs.stripe.com/payment-links/customize (limit on payments) · WooPayments: woocommerce.com/document/woopayments/fees · epossavings.co.uk/woopayments-fees-uk · Square UK: squareup.com/gb/legal/general/fees · squareup.com/gb/en/online-store/plans · squareup.com/gb/en/point-of-sale/retail/pricing · PayPal UK: paypal.com/uk/business/paypal-business-fees · merchantswitch.com/blog/paypal-business-fees-uk · Shopify UK: dashvue.co.uk/blog/shopify-fees-uk-guide · elmsagency.com/insights/shopify-pricing-uk · Etsy UK: startupcosts.co.uk/articles/how-much-to-open-an-etsy-shop-uk · marginwise.co.uk/etsy-fee-calculator · Folksy: folksy.com/selling · folksy.uservoice.com (fees policy) · Hosting and domains: expre.co.uk/how-much-does-web-hosting-cost-uk · 365i.co.uk (renewal prices) · bearhost.com (domain prices) · Wix UK: contractoruk.com/websites/wix-pricing-uk · expertsure.com/uk/web-design/wix-pricing-uk · UK platform share: resourcera.com/data/retail/ecommerce-stores-in-uk (BuiltWith).</p>
     <p>Marina Ermina · mermina.github.io · built with AI assistance</p>
   </footer>
