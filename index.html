@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Pots In Pieces · design draft</title>
+<title>About · Pots In Pieces · design draft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -114,6 +114,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   nav a.menu{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+nav a.menu[aria-current=page]{border-color:var(--berry)}
+.page-head{padding:34px 0 6px}.page-head h1{font-family:var(--display);font-weight:400;font-size:40px;margin:0 0 6px}.page-head p{margin:0;color:var(--ink2);max-width:34em;font-size:18px}
+.more{display:inline-block;margin-top:22px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--berry);padding-bottom:2px}
+footer .small{flex-basis:100%;font-size:13.5px;color:var(--ink2);opacity:.85}
 </style>
 </head>
 <body>
@@ -122,15 +127,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="#top"><img src="assets/wordmark.png" alt="Pots In Pieces" width="270" height="48"></a>
+    <a class="brand" href="index.html"><img src="assets/wordmark.png" alt="Pots In Pieces" width="270" height="48"></a>
     <nav aria-label="Main">
-      <a class="menu" href="#about">About</a>
-      <a class="menu" href="#shop">Shop</a>
-      <a class="menu" href="#market">Find me</a>
-      <a class="basket" href="#shop" aria-label="Basket">Basket <span id="count">0</span></a>
+      <a class="menu" href="index.html" aria-current="page">About</a>
+      <a class="menu" href="shop.html">Shop</a>
+      <a class="menu" href="find-me.html">Find me</a>
+      <a class="basket" href="shop.html" aria-label="Basket">Basket <span id="count">0</span></a>
       <span class="social">
         <a href="https://www.instagram.com/pots_in_pieces/" aria-label="Pots In Pieces on Instagram"><img src="assets/instagram-gradient.png" alt="Instagram" width="26" height="26" onerror="if(this.src.endsWith('.png')&&!this.dataset.f){this.dataset.f=1;this.src='assets/instagram.svg'}else{this.replaceWith('Instagram')}"></a>
-        <a href="#market" aria-label="Pots In Pieces on Facebook (link to come)"><img src="assets/facebook.svg" alt="Facebook" width="26" height="26" onerror="if(this.src.endsWith('.svg')){this.src='assets/facebook.png'}else{this.replaceWith('Facebook')}"></a>
+        <a href="find-me.html" aria-label="Pots In Pieces on Facebook (link to come)"><img src="assets/facebook.svg" alt="Facebook" width="26" height="26" onerror="if(this.src.endsWith('.svg')){this.src='assets/facebook.png'}else{this.replaceWith('Facebook')}"></a>
       </span>
     </nav>
   </header>
@@ -142,7 +147,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div>
       <h1><span class="l1">Handcrafted Jewellery</span><span class="l2">made from</span><span class="l3">Broken China</span></h1>
       <p>Handcrafted pieces made from broken and unloved china and porcelain, in the beautiful Peak District.</p>
-      <a class="btn" href="#shop">See the pieces</a>
+      <a class="btn" href="shop.html">See the pieces</a>
     </div>
     <div>
       <div class="gallery" aria-roledescription="carousel" aria-label="Pieces shown with the china they were made from">
@@ -180,31 +185,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 
 <div class="wrap">
-  <section class="shop" id="shop">
+  <section class="shop" id="newest">
     <div class="shop-head">
-      <h2>In the shop now</h2>
-      <p>Pendants, earrings and brooches. Each one is shown with the china it came from.</p>
+      <h2>Newest pieces</h2>
+      <p>Each one is shown with the china it came from.</p>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">How buying will work in the real shop: choose a piece, pay by card, and it is posted to you. Because there is only one of each, a piece disappears from the shop as soon as someone buys it.</p>
+    <a class="more" href="shop.html">See all the pieces</a>
   </section>
 </div>
-
-<section class="market" id="market">
-  <div class="wrap">
-    <img src="assets/stall.jpg" alt="The Pots In Pieces market stall with rows of boxed jewellery and a banner">
-    <div>
-      <h2>Find me at the market</h2>
-      <p>Come and see the pieces in person.</p>
-      <p><span class="todo">To confirm with Caroline: which market, which days</span></p>
-      <p>Instagram <a href="https://www.instagram.com/pots_in_pieces/">@pots_in_pieces</a> · Facebook: Pots In Pieces</p>
-    </div>
-  </div>
-</section>
 </main>
 
 <div class="band foot" role="presentation"></div>
-<footer><div class="wrap"><span>Pots In Pieces · handcrafted jewellery made from broken china</span><span>Design draft by Marina Ermina, 28 Nov 2026</span></div></footer>
+<footer><div class="wrap"><span>Pots In Pieces · handcrafted jewellery made from broken china</span><span>Design draft by Marina Ermina, 3 Dec 2026</span><span class="small">In the real shop, here: Delivery and returns · Terms · Privacy</span></div></footer>
 <div class="draft"><b>Design draft</b> · sample names, no prices yet · not a live shop · wording to be approved by Caroline</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -226,7 +219,7 @@ const pieces=[
 ];
 const grid=document.getElementById('grid'),toast=document.getElementById('toast'),count=document.getElementById('count');
 let n=0,t;
-pieces.forEach(([id,name,meta,sold])=>{
+pieces.filter(p=>!p[3]).slice(0,4).forEach(([id,name,meta,sold])=>{
   const a=document.createElement('article');a.className='piece'+(sold?' sold':'');
   a.innerHTML=`<div class="ph"><img src="assets/${id}.jpg" alt="${name}, shown with the china it was made from" loading="lazy"></div>
   <span class="tag">${sold?'Sold':'One of a kind'}</span>
@@ -241,6 +234,7 @@ pieces.forEach(([id,name,meta,sold])=>{
   grid.appendChild(a);
 });
 
+
 // hero gallery
 const sl=document.getElementById('slides'),dots=document.getElementById('dots'),imgs=[...sl.children];let cur=0,timer;
 const go=i=>{cur=(i+imgs.length)%imgs.length;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});mark()};
@@ -251,6 +245,7 @@ sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidt
 const stop=()=>clearInterval(timer);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),4500);
 sl.addEventListener('pointerdown',stop);mark();
+
 </script>
 </body>
 </html>
